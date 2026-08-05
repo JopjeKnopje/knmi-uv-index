@@ -5,6 +5,7 @@ I wanna get the current day UV index, here is a simple python proof of concept. 
 Anyone can create a KNMI account and register for an API token, [check it out](https://dataplatform.knmi.nl/)
 
 
+https://developer.dataplatform.knmi.nl/open-data-api#
 
 endpoints
 

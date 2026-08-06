@@ -9,7 +9,7 @@ https://developer.dataplatform.knmi.nl/open-data-api#
 
 endpoints
 
-listing the files`https://api.dataplatform.knmi.nl/open-data/v1/datasets/uv_index/versions/1.0/files`
+listing the files `https://api.dataplatform.knmi.nl/open-data/v1/datasets/uv_index/versions/1.0/files`.
 
 zonkrachtverwachting_202608050000.txt
 
@@ -17,7 +17,6 @@ zonkrachtverwachting_202608050000.txt
 ```bash
 source secret.env
 ```
-
 
 
 List the datasets aka files avaliable

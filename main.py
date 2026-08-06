@@ -70,21 +70,50 @@ class KnmiAPI:
         )
 
 
-def read_file() -> str:
-    with open("response.json", "r") as f:
-        d = f.read(1000)
-    return d
-
-
 def get_txt_file(file_page: PaginatedFiles) -> Path:
     # TODO: Maybe check for matching `created` date?
     for f in file_page.files:
         # find first matching txt file in list
         p = Path(f.filename)
         if p.suffix == ".txt":
-            log.info(f"found file {f.filename}")
             return p
     raise FileNotFoundError(".txt file not found")
+
+
+@dataclass
+class ForecastLine:
+    # instead of storing a float, we just x10 it. since its only got one decimal
+    sunny: int
+    cloudy: int
+
+
+@dataclass
+class Forecast:
+    lines: list[ForecastLine]
+
+
+def parse_value_line(line: str) -> ForecastLine:
+    digits = line.split(sep=" ")
+    if len(digits) != 2:
+        raise Exception("parser line count does not match")
+
+    ints: list[int] = []
+    for d in digits:
+        val = int(float(d) * 10)
+        ints.append(val)
+
+    return ForecastLine(*ints)
+
+
+def parse_knmi_file(content: str) -> Forecast:
+    lines = content.splitlines()
+    fc_lines: list[ForecastLine] = []
+
+    for i, line in enumerate(lines, 0):
+        # first line contains a datecode, we don't really care about that.
+        if i > 0:
+            fc_lines.append(parse_value_line(line))
+    return Forecast(lines=fc_lines)
 
 
 def main():
@@ -100,9 +129,10 @@ def main():
     path = get_txt_file(files)
     download_url = api.get_temporary_download_url(path)
 
-    log.info(f"files {download_url}")
     content = api.get_file(download_url)
-    log.info(f"content {content}")
+
+    fc = parse_knmi_file(content)
+    log.info(fc)
 
 
 if __name__ == "__main__":
